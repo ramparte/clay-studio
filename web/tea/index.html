@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5"><link rel="icon" href="data:,">
+<title>Clay Studio · Vessel designer</title>
+<link rel="stylesheet" href="/tea/tea.css"></head>
+<body>
+<header>
+ <a href="#stage" id="home" aria-label="Clay Studio"><svg viewBox="0 0 36 36" width="37" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4q6 5-1 11c-8 7-2 16 5 17h10c7-1 13-10 5-17Q21 9 27 4Zm-3 14q12 6 24 0M5 23q13 6 26 0M11 8q7 2 14 0"/></svg><span>Clay Studio</span></a>
+ <span id="cloud" role="status"></span><div class="spacer"></div>
+ <button id="mobile">Browse</button><button id="photo">Photo<span> outline</span></button>
+ <button id="trail">History</button><button id="save">♡ Save</button>
+ <button class="primary" id="export">Make ↗</button>
+</header>
+<main>
+ <aside class="library">
+  <nav id="source"><button data-source="studies">Forms</button><button data-source="batch">Variations</button><button data-source="saved">Saved <span id="total"></span></button></nav>
+  <div id="shelf" class="scroll"></div>
+  <div class="actions">
+   <div class="row"><select id="mode" aria-label="Variation mode">
+   <option value="form">Vary form</option><option value="discover">Find silhouettes</option><option value="surface">Vary texture</option><option value="textures">Swap surfaces</option><option value="glaze">Glaze tests</option><option value="refine">Refine</option><option value="explore">Explore widely</option><option value="family">Make a family</option><option value="taste">From my favorites</option></select>
+   <button id="surprise">Surprise me</button></div>
+   <label class="range">Distance <input type="range" id="distance" min="1" max="100" value="38"><output id="amount">38%</output></label>
+   <button class="primary wide" id="evolve">Explore 9 variations</button>
+  </div>
+ </aside>
+ <section id="stage">
+  <div id="view"><canvas id="cup" aria-label="Drag to rotate the vessel. Pinch or scroll to zoom."></canvas></div>
+  <div class="title"><span id="serial" class="micro"></span><h1 id="family"></h1><div id="dimensions"></div></div>
+  <div class="views"><button data-view="angle">3D</button><button data-view="front">Front</button><button data-view="top">Top</button></div>
+  <div id="swatches" aria-label="Glaze preview"></div>
+  <div class="hint"><b id="finishName"></b> · Drag to turn · <span>Scroll</span> to zoom</div>
+  <div id="note" role="status"></div>
+ </section>
+ <aside class="editor">
+  <nav id="tabs"><button data-tab="form" aria-pressed="true">Form</button><button data-tab="surface">Surface</button><button data-tab="mold">Build</button></nav>
+  <div class="scroll controls">
+    <div id="form">
+     <label class="micro" for="kind">Vessel type</label><select id="kind"></select>
+     <div id="profileActions" class="row"><button id="exploreOutline">Invent a curve</button><button id="dropCurve">Clear outline</button></div>
+     <p id="curveHint" hidden></p>
+     <div id="shapeFields"></div>
+     <p>Enter fired sizes. The preview shows the actual span including relief. Lock sliders to hold values during variations.</p>
+    </div>
+    <div id="surface" hidden>
+     <label class="micro" for="method">Carving</label><select id="method"></select>
+     <label class="micro second" for="layer">Layer another pattern</label><select id="layer"><option value="">None</option></select>
+     <div id="cutFields"></div>
+     <p>Changing the vessel keeps this surface. Glazes and pooling are visual studies.</p>
+    </div>
+    <div id="mold" hidden>
+      <h2>Workshop</h2>
+      <label class="line"><input type="checkbox" id="repeat">Repeat surface in thirds</label>
+      <label class="line"><input type="checkbox" id="marks">Show seams</label>
+      <label class="line"><input type="checkbox" id="risk">Highlight reverse faces</label>
+      <div id="report"></div>
+      <p id="seamNote"></p>
+      <label class="micro" for="shrink">Wet-to-fired shrinkage (%)</label><input id="shrink" type="number" min="0" max="25" step=".1" value="12">
+      <p id="wet"></p>
+      <label class="micro" for="sw">Available slab · mm</label>
+      <div class="row sizes"><input aria-label="Slab width" type="number" id="sw" min="40" max="3000" value="600"> × <input type="number" aria-label="Slab length" id="sl" min="40" max="3000" value="900"></div>
+      <button class="wide" id="unfold">Unfold panels ↗</button>
+    </div>
+  </div>
+  <div class="actions">
+   <div class="row"><button id="undo">↶ Undo</button><button id="reset">Reset form</button></div>
+   <button class="wide" id="rightExplore">Explore 9 variations</button>
+  </div>
+ </aside>
+</main>
+<dialog id="photoDialog"><div class="row"><h2>Find a silhouette</h2><button data-close>Close ×</button></div>
+ <p>Use a straight side view against a plain background. Only the curve goes into your recipe. Your photo stays here.</p>
+ <input type="file" accept="image/*" id="imageFile">
+ <canvas id="silhouette" hidden></canvas>
+ <label class="line"><input type="checkbox" id="contour" checked> Trace sharp edges only</label>
+ <label class="range">Threshold <input type="range" id="threshold" min="6" max="180" value="24"></label>
+ <select aria-label="Silhouette edge" id="edge"><option value="both">Average both sides</option><option value="left">Trace left</option><option value="right">Trace right</option></select>
+ <p id="photoNote"></p>
+ <button id="photoFree" class="wide primary" disabled>Start a free study</button>
+ <button id="photoApply" class="wide" disabled>Blend into a form</button>
+</dialog>
+<dialog id="history"><div class="row"><h2>Design history</h2><button data-close>Close ×</button></div>
+ <p>Revisit a branch to develop it further. History stays on this device. Save favorites to keep them.</p><div id="tree"></div>
+</dialog>
+<dialog id="pattern"><div class="row"><h2>Slab development</h2><button data-close>Close ×</button></div>
+ <p id="strain"></p><div id="drawing"></div>
+ <p>Orange marks estimated stretching or compression. The texture is excluded from the neutral surface. Trial in paper, then test a slab before final cuts.</p>
+ <button class="primary wide" id="cut">Download full-size SVG</button></dialog>
+<dialog id="organize">
+ <div class="row"><h2>Organize favorite</h2><button data-close>Cancel</button></div>
+ <label for="cupName">Name</label><input type="text" maxlength="80" id="cupName">
+ <label for="cupGroup">Collection</label><input type="text" maxlength="60" id="cupGroup" list="knownGroups" placeholder="Choose or create a collection">
+ <datalist id="knownGroups"></datalist>
+ <button id="applyName" class="primary wide">Save changes</button>
+ <button id="removeCup" class="wide">Move to Recently Deleted</button>
+</dialog>
+<dialog id="files"><div class="row"><h2>Make</h2><button data-close>Close ×</button></div>
+ <p id="fileInfo"></p>
+ <button id="hollow" class="wide primary">Prototype STL · fired size</button>
+ <button id="recipe" class="wide">Save editable recipe</button>
+ <button id="import" class="wide">Open recipe…</button><input type="file" accept=".json" hidden id="upload">
+ <details open><summary>Form by hand</summary>
+ <button id="flat" class="wide">Slab patterns · wet SVG</button>
+ <button id="rib" class="wide">Throwing profile · wet SVG</button>
+ <button id="press" class="wide">Hump form · wet STL</button>
+ <p>Use an open, outward-flaring form for a hump. Check release and size before printing.</p></details>
+ <details><summary>Slip casting studies</summary>
+ <button id="positive" class="wide">Solid master · wet STL</button>
+ <select id="sector" aria-label="Sector"><option value="0">Section A</option><option value="1">Section B</option><option value="2">Section C</option></select>
+ <div class="row"><button id="negative">Cavity STL</button><button id="insert">Positive wedge STL</button></div>
+ <p id="casting"></p><p>Section studies include a straight extension above the lip. Review draw, keys, containment and trimming before fabrication.</p></details>
+ <p id="fileStatus" role="status"></p>
+</dialog>
+<script type="module" src="/tea/desk.mjs"></script></body></html>
